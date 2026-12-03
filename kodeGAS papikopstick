@@ -110,6 +110,8 @@ function doPost(e) {
   let locked = false;
   try {
     const data = JSON.parse(e.postData.contents);
+    // Permintaan baca laporan dari web rekrutmen (bukan kiriman jawaban)
+    if (data.action === 'laporan') return json_(bacaLaporan_());
     const bio = data.biodata || {};
     const nama = clean_(bio.nama);
     const pendidikan = clean_(bio.pendidikan);
@@ -163,6 +165,13 @@ function doPost(e) {
   } finally {
     if (locked) lock.releaseLock();
   }
+}
+
+/** Isi sheet Laporan untuk ditampilkan di web rekrutmen. */
+function bacaLaporan_() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(LAPORAN_NAME);
+  if (!sheet || sheet.getLastRow() === 0) return { ok: true, values: [] };
+  return { ok: true, values: sheet.getDataRange().getDisplayValues() };
 }
 
 function getSheet_() {

@@ -157,26 +157,41 @@ dialog .actions{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end}
 .tag.ok{background:var(--soft);color:var(--accent);border-color:var(--accent)}
 .tag.no{color:var(--danger);border-color:var(--danger)}
 #tblHasil{min-width:860px}
+#tblPapi{min-width:940px}
+#tblPapi th,#tblPapi td{padding-inline:9px}
+#tblPapi td.num{white-space:normal;max-width:120px}
+#tblPapi td.teks{white-space:pre-line;min-width:190px;font-size:13.5px}
+#dlgPapi{width:min(640px,calc(100% - 24px))}
+#dlgPapi .isi{padding:22px;display:flex;flex-direction:column;gap:12px}
+#dlgPapi h3{margin:0;font:700 22px var(--f-display)}
+#dlgPapi dl{margin:0;max-height:60vh;overflow:auto}
+#dlgPapi dt{font-weight:600;padding-top:10px;border-top:1px solid var(--line)}
+#dlgPapi dd{margin:0 0 10px;color:var(--muted)}
 
-/* SUB MENU: Alamat Test Online (barcode) */
-.qrcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:clamp(20px,3vw,30px)}
-.qrthumb{all:unset;box-sizing:border-box;cursor:zoom-in;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:block;position:relative;width:min(240px,100%)}
-.qrthumb:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
-.qrthumb:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.qrthumb img{display:block;width:100%;height:auto;image-rendering:pixelated}
-.qrthumb .zoom{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
-.qrthumb .zoom svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.qrcard .qtxt{display:flex;flex-direction:column;gap:10px;min-width:0}
-.qrcard .qtxt h3{margin:0;font:700 20px/1.2 var(--f-display)}
-.qrcard .qtxt p{margin:0;color:var(--muted);max-width:56ch}
-.qrcard .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.qrcard .btn{text-decoration:none;display:inline-block}
-.atau{display:flex;align-items:center;gap:14px;color:var(--muted);font:500 12px var(--f-mono);letter-spacing:.14em}
-.atau::before,.atau::after{content:"";flex:1;height:1px;background:var(--line)}
+/* SUB MENU: Alamat Test Online (2 test + barcode) */
+.duahero{border-radius:16px;padding:clamp(20px,3vw,30px);color:#eaf5f2;background:linear-gradient(135deg,#0c2b3a 0%,#0f4a52 55%,#0b7a68 120%);display:flex;gap:20px;align-items:center}
+.duahero .angka{font:700 clamp(64px,9vw,104px)/1 var(--f-display);color:#ffd27a;flex:none}
+.duahero h3{margin:0 0 6px;font:700 clamp(21px,2.8vw,30px)/1.15 var(--f-display);color:#fff;text-wrap:balance}
+.duahero p{margin:0;color:#c4dcd8}
+.duahero .baru{display:inline-block;font:500 11px var(--f-mono);letter-spacing:.14em;padding:3px 10px;border-radius:99px;background:#ffd27a;color:#3a2600;margin-bottom:10px}
+.duates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tes{--c:var(--accent);--ci:var(--accent-ink);border-top:6px solid var(--c);padding:22px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;min-width:0}
+.tes.dua{--c:var(--warn);--ci:var(--panel)}
+.tes .label{font:600 12px var(--f-mono);letter-spacing:.12em;padding:4px 12px;border-radius:99px;background:var(--c);color:var(--ci)}
+.tes h3{margin:0;font:700 26px/1.15 var(--f-display)}
+.tes .urlbox{color:var(--ink);background:var(--bg);border-color:var(--line)}
+.tes .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:auto}
+.tes .btn{text-decoration:none;display:inline-block}
+.tes .btn.utama{width:100%;background:var(--c);border-color:var(--c);color:var(--ci)}
+.qrthumb{all:unset;box-sizing:border-box;cursor:zoom-in;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;display:block;width:min(250px,100%)}
+.qrthumb:hover{border-color:var(--c)}
+.qrthumb:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.qrthumb img{display:block;width:100%;height:auto}
+.nav .badge2{margin-left:auto;font:600 10px var(--f-mono);padding:1px 7px;border-radius:99px;background:#ffd27a;color:#3a2600;white-space:nowrap}
 #dlgQr{width:min(560px,calc(100% - 24px))}
 #dlgQr .qbox{padding:18px;display:flex;flex-direction:column;gap:14px}
 #dlgQr .qbig{background:#fff;border-radius:10px;padding:14px}
-#dlgQr .qbig img{display:block;width:100%;height:auto;image-rendering:pixelated}
+#dlgQr .qbig img{display:block;width:100%;max-width:min(420px,55vh);margin:0 auto;height:auto}
 #dlgQr .qurl{margin:0;text-align:center;font:500 13px var(--f-mono);color:var(--muted);word-break:break-all}
 #dlgQr .actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 #dlgQr .btn{text-decoration:none;display:inline-block}
@@ -193,7 +208,7 @@ dialog .actions{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end}
 .ikform .actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
 
 @media (prefers-reduced-motion:no-preference){.pulse{animation:pl 3s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
-@media (max-width:820px){.hero,.about,.detail,.qrcard{grid-template-columns:1fr}.hero svg{max-height:240px}}
+@media (max-width:820px){.hero,.about,.detail,.duates{grid-template-columns:1fr}.hero svg{max-height:240px}}
 .topbar{display:none}
 @media (max-width:820px){
   .app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
@@ -221,8 +236,9 @@ dialog .actions{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end}
       <div class="subnav" id="subnav" hidden>
         <button data-view="tpl"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Template Lowongan</button>
         <button data-view="iklan"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Buat Iklan</button>
-        <button data-view="tes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Alamat Test Online</button>
-        <button data-view="hasil"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Hasil Test Online</button>
+        <button data-view="tes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Alamat Test Online<span class="badge2">2 TEST</span></button>
+        <button data-view="hasil"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Hasil Test Basic</button>
+        <button data-view="papi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>Hasil PAPI Kostick</button>
         <button data-view="wwc"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Template Wawancara</button>
       </div>
       <button data-view="syarat"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Persyaratan</button>
@@ -405,31 +421,43 @@ Siap bekerja dalam tim</textarea>
     <!-- SUB MENU: ALAMAT TEST ONLINE -->
     <section class="view" id="v-tes">
       <div class="head"><div><h2>Alamat Test Online</h2><p>Sub menu Alur Rekrutmen: alamat website dan barcode untuk mengerjakan test online.</p></div></div>
-      <div class="card detail one">
-        <div class="dtxt">
-          <div class="bigic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
-          <h3>Alamat test online</h3>
-          <p>Alamat test online adalah alamat website tempat pelamar mengerjakan tes secara online: <b class="urlbox" id="tesUrl">https://ssi-rekrut.vercel.app/soal.html</b>. Buka alamat tersebut di browser, atau gunakan opsi lain dengan memindai barcode di bawah.</p>
-          <div class="btns">
-            <a class="btn primary" href="https://ssi-rekrut.vercel.app/soal.html" target="_blank" rel="noopener">Buka test online</a>
-            <button class="btn" type="button" id="btnSalin">Salin alamat</button>
-          </div>
+      <div class="duahero">
+        <div class="angka" aria-hidden="true">2</div>
+        <div>
+          <span class="baru">PERHATIAN</span>
+          <h3>Sekarang ada 2 test online</h3>
+          <p>Kerjakan keduanya: <b>Test Basic</b> dan <b>PAPI Kostick</b>. Scan barcode dengan kamera ponsel atau klik tombol buka.</p>
         </div>
       </div>
-      <div class="atau">ATAU OPSI LAIN</div>
-      <div class="card qrcard">
-        <button class="qrthumb" type="button" id="qrOpen" aria-label="Perbesar barcode test online">
-          <img id="qrThumb" alt="Barcode alamat test online" width="240" height="240">
-          <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-        </button>
-        <div class="qtxt">
-          <h3>Scan barcode</h3>
-          <p>Pindai barcode dengan kamera ponsel untuk langsung membuka halaman test online. Klik gambar barcode untuk memperbesar, lalu unduh jika perlu dicetak atau dibagikan.</p>
+      <div class="duates">
+        <article class="card tes">
+          <span class="label">TEST 1 DARI 2</span>
+          <h3>Test Basic</h3>
+          <button class="qrthumb" type="button" data-qr="1" aria-label="Perbesar barcode Test Basic">
+            <img id="qrThumb1" alt="Barcode Test Basic" width="500" height="600">
+          </button>
+          <b class="urlbox">https://ssi-rekrut.vercel.app/soal.html</b>
           <div class="btns">
-            <button class="btn" type="button" id="qrOpen2">Perbesar barcode</button>
-            <a class="btn" id="qrDl1" download="barcode-test-online-ssi.png">Download barcode</a>
+            <a class="btn utama" href="https://ssi-rekrut.vercel.app/soal.html" target="_blank" rel="noopener">Buka Test Basic</a>
+            <button class="btn" type="button" data-salin="https://ssi-rekrut.vercel.app/soal.html">Salin alamat</button>
+            <button class="btn" type="button" data-qr="1">Perbesar</button>
+            <a class="btn" id="qrDl1t" download="barcode-test-1-ssi.png">Download barcode</a>
           </div>
-        </div>
+        </article>
+        <article class="card tes dua">
+          <span class="label">TEST 2 DARI 2</span>
+          <h3>PAPI Kostick</h3>
+          <button class="qrthumb" type="button" data-qr="2" aria-label="Perbesar barcode PAPI Kostick">
+            <img id="qrThumb2" alt="Barcode PAPI Kostick" width="500" height="600">
+          </button>
+          <b class="urlbox">https://ssi-rekrut.vercel.app/papikopstik.html</b>
+          <div class="btns">
+            <a class="btn utama" href="https://ssi-rekrut.vercel.app/papikopstik.html" target="_blank" rel="noopener">Buka PAPI Kostick</a>
+            <button class="btn" type="button" data-salin="https://ssi-rekrut.vercel.app/papikopstik.html">Salin alamat</button>
+            <button class="btn" type="button" data-qr="2">Perbesar</button>
+            <a class="btn" id="qrDl2t" download="barcode-test-2-ssi.png">Download barcode</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -437,8 +465,8 @@ Siap bekerja dalam tim</textarea>
     <section class="view" id="v-hasil">
       <div class="head">
         <div>
-          <h2>Hasil Test Online</h2>
-          <p>Hasil tes online pelamar yang dibaca langsung dari spreadsheet, berisi nilai akhir dan status kelulusan.</p>
+          <h2>Hasil Test Basic</h2>
+          <p>Hasil Test Basic pelamar yang dibaca langsung dari spreadsheet, berisi nilai akhir dan status kelulusan.</p>
         </div>
         <div class="tools">
           <input id="qh" type="search" placeholder="Cari nama, jabatan, jurusan" aria-label="Cari hasil test">
@@ -469,6 +497,31 @@ Siap bekerja dalam tim</textarea>
         <div class="empty" id="emptyHasil" hidden>Belum ada data hasil yang cocok.</div>
       </div>
       <div class="count" id="countHasil"></div>
+    </section>
+
+    <!-- SUB MENU: HASIL TEST PAPI KOSTICK -->
+    <section class="view" id="v-papi">
+      <div class="head">
+        <div>
+          <h2>Hasil Test PAPI Kostick</h2>
+          <p>Dibaca dari sheet "Laporan". Skor menunjukkan kecenderungan, tidak boleh menjadi satu-satunya dasar keputusan.</p>
+        </div>
+        <div class="tools">
+          <input id="qp" type="search" placeholder="Cari nama, jabatan, jurusan" aria-label="Cari hasil PAPI Kostick">
+          <button class="btn" type="button" id="btnRefreshPapi">Muat ulang</button>
+        </div>
+      </div>
+      <div class="banner" id="bannerPapi" role="status" hidden></div>
+      <div class="card">
+        <div class="tablewrap">
+          <table id="tblPapi">
+            <thead><tr><th>WAKTU</th><th>NAMA</th><th>JABATAN DILAMAR</th><th>PENDIDIKAN</th><th>KEKUATAN MENONJOL</th><th>KECENDERUNGAN RENDAH</th><th>RINCIAN</th></tr></thead>
+            <tbody id="tbPapi"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="emptyPapi" hidden>Belum ada data hasil yang cocok.</div>
+      </div>
+      <div class="count" id="countPapi"></div>
     </section>
 
     <!-- SUB MENU: TEMPLATE WAWANCARA -->
@@ -551,14 +604,23 @@ Siap bekerja dalam tim</textarea>
   </form>
 </dialog>
 
+<!-- Rincian PAPI Kostick -->
+<dialog id="dlgPapi" aria-label="Rincian hasil PAPI Kostick">
+  <div class="isi">
+    <h3 id="papiNama"></h3>
+    <dl id="papiRinci"></dl>
+    <button type="button" class="btn" id="papiTutup">Tutup</button>
+  </div>
+</dialog>
+
 <!-- Barcode diperbesar -->
 <dialog id="dlgQr" aria-label="Barcode test online">
   <div class="qbox">
     <div class="qbig"><img id="qrBig" alt="Barcode alamat test online (diperbesar)"></div>
-    <p class="qurl">https://ssi-rekrut.vercel.app/soal.html</p>
+    <p class="qurl" id="qrUrl"></p>
     <div class="actions">
       <button type="button" class="btn" data-close>Tutup</button>
-      <a class="btn primary" id="qrDl2" download="barcode-test-online-ssi.png">Download</a>
+      <a class="btn primary" id="qrDl2" download>Download</a>
     </div>
   </div>
 </dialog>
@@ -574,11 +636,12 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyBR_qtQp2D5qvVBfVlO_Qs
 const LINK_TEMPLATE_WAWANCARA = "https://wawancara-ssi.vercel.app";  // tombol "Buka template wawancara"
 
 /* ====== ALAMAT TEST ONLINE ======
-   URL_TEST dan gambar barcode (QR) untuk sub menu "Alamat Test Online".
-   Untuk mengganti barcode, ganti nilai QR_SRC dengan nama file gambar
-   (mis. "barcode-test.png") atau data URI baru. */
-const URL_TEST = "https://ssi-rekrut.vercel.app/soal.html";
-const QR_SRC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAAGkAQAAAABWN2yYAAACU0lEQVR4nO2cW47DIAxF7x3NP+x/d91BWIHnw5hHOqN5NUporxVVlHIULFk2NlAafi/l7Q8QIEqUKFGiRIn6AVXYBIUASDLDG/sBp8xQ1GtQ5rIByUjaBrsRAJLtB5w0Q1EvQRU212dmzGDuznAacNYMRb0U5f7QzNvVCA96lyhRVd4/7SVgJdeQnO5LO9fXS9SaVLLqAwuR2joQtkVcbgPOmqGoZ6aqPxyjrxVWg2sucR6wgl6i1qLegTnyJmMytzoOnY94lyhRX4pXY2xDq9t4UK79Zt72/hh2fb1ErUUNdriF32uf/rjE+lB2KOpAKhkAu7EmJilylhC70evbp81Q1DNTU92GbffEn8hTrGQCSFu4x+vrJWpNqpA5PGGyaTMlwnSv4Sykl6g1qJ6etOd+rVjTE60PRR1F9QMMLWFpnT03GRJq2aGoA6iww1a0CWltoAblYeT19RK1FjXF5R6Ro2LTnWQa3eb19RK1FtX3Uwygb6YU+leXlkSj5DNmKOoVqPCH3h6CL4B9ETvJH4o6iJpOYu8WhIgMBeMyUnYo6vHU3bby3DabjkDEKvH6eolai5odnQ3WiN4Y+2WHoo6i5ut4vXKYjLkfhR184yJ6iVqNGleJ9ZJUrv3MPWHxzoX0ErUYNV7HK+1cTRW/zlx94//fJUrUT6hk1e8VtpMP9evD3yVKFPDJfb2Srdlb2hjXVfwMWPxwfb1ErUWFHQ4l62p7hShstkeAaYtB19dL1FrUtJ+CeUtld19A+8uiDqNo34+5E/3/oShRokSJEnUI9QFUFQ43cXPq0wAAAABJRU5ErkJggg==";
+   Dua test: alamat dan gambar barcode (QR). Jika alamat diganti, barcode
+   harus dibuat ulang, dan alamat pada kartu di bagian HTML ikut diganti. */
+const TES = {
+  1:{nama:"Test Basic", url:"https://ssi-rekrut.vercel.app/soal.html", qr:"data:image/png;base64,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48aamppGWMB4xF4JLVq0aNu2bU5OTkFBwejRo2fNmvXOO++cwI9vyZIlR3uIDz74IP77OZk1HHuRP/nkkzifwLp162bPnj169Oi+fft26dLl9NNPP+2003Jzc/v16zdhwoQ//vGPO3fu9IJNajUkk/z8/IT8WJ999tna+xwxYsQJ3MNdd93V4DNcvnx5r1694ryTM88889FHH/2yFzAeJ7ASBgwYsHLlyuN6lOuuu+5o9/azn/0szjs5yTUce5HLyspiP3plZeUTTzwRz48pLS3tsssuKywsPHLkiFduErLnznF4+OGHhw0bFv9O6J49ezZv3pyiC/v2229ffvnlCxYsiPP2e/fuLSwsjPHb6MiRI0m+hjdu3Ni/f/+JEycWFxfH+efFNddcU1pa6qXhsAwp7NVXX41xrKZJOnz48MSJE3fv3h3PjV944YVDhw4d7as7d+78+9//nsxr+IUXXhgwYMCmTZts6uJO83L33Xc3w6Xev3//888/H88tn3766ZO8wSlcw6+++uqECRMqKytt5+LOlyLyFlm0jz76KPrG119//dEOt91yyy2xH+iYx14feuihurffvHlzUVFRvTvp1avXE088sXnz5vLy8qqqqj179hQXFz///PNTpkw577zzTu0CxqPuSigrK1u8ePH5558ffbPXX3/9mHe1adOmdevWxb7NwoULDxw4cLSvJmoNn4Dt27ePGTPm8OHD0V/Kzs6+9957V61atXv37sOHD+/fv//DDz9cuHDhz3/+8549e3rBBm+ocpKOt30n/8ZaPS+99FK9e+jYseOePXtifEtRUdGPfvSjmTNnftkLmMCV8O6770bf7KKLLjrm/f/kJz+p911XXHFFdH8ff/zxRlvD8f/cb7755gbj8N3vfvezzz6L8QRWr149fPjw7du3e4UmoXS/3gjxvXEXok5qPOOMM2J8S0FBwSOPPJJai9m3b9+MjIx6+7CZmZmxv6u6ujr61Mxbbrll27Ztv/rVr+odmbn99tuTag1v2rTphRdeiL7+jjvumDNnTuzvHThwYIz3kHFYhhTQrl27etds2LChwd3tlPbee+9FH5045gGQZcuW7dq1q+41p5122ujRo6P3iFevXr1ly5akWsMvvfRS9Gk8PXr0SLlfzIg7J+LCCy+sd83BgwcHDBgwc+bMt956K8ZZIin0p8nSpUvHjRsX/aUJEybE/t558+bVu+baa69t165dz549L7744mPe+NSu4b/97W/RV06bNq1Vq1Y2++CYOyl3zD22zp07R99P//79j3b7jIyM/Pz8G2644YEHHli1alVlZWVjLuCXtBIixo0bF/ue9+3bF33cZtGiRQ2+Lx1C6Nq1a3V1dYN3ldg1HM8x9yNHjqSnN3Bs9qOPPvKiS3XiLu7xxn316tVx7s21a9fulltuWbNmTUrHPT09ffLkyV988UXse37sscfqfeMZZ5xx6NChyFc//vjjli1bhqjzDo/2/mQC13A8cS8rK4u+TU5OjlecT6jSjAwcOHDRokUdO3Y85i0PHjz43HPPDRw4cMyYMfv27UvR5e3Tp88VV1xxzNpGn70+bty4jIyMyOXc3NxvfvObcR6Zafw13GDczzrrLFu7Y+40L1deeWVJScnUqVPjCVAI4eWXXx46dOinn36aigtbVFQ0atSoESNGVFRUHO02JSUla9eurXdlvfdRo99WXbBgwdHWSTKs4bS0NJu6uNPs5OTkPPjgg7t27VqyZMndd989aNCgtm3bxrj9hg0b7rvvvtRd3sWLF992223x77afe+65gwcPrnvNqFGjTj/99LrXVFRU/PnPf06GNZydnR19ZZyTIwneUKUJfIgphurq6g8++ODJJ5+87rrrGjyI0aFDh6qqqiT/ENOhQ4f+85//PPzwww3uMq9YsaLBBe/cuXO9W/7iF7+IvuWNN95Y72ZDhgz5stdwPD/36urq6LcEQgg7duzwonPMnWb/11+LFj179rz11ltfeumlzZs3d+vWLUSNZ0n+cVQZGRndunWbMmXKX/7yl+ivPvPMM6GheSzRM81//etfR09Rj/6U0KpVqz788MNTvoZbtGgRfbJmCGHJkiU2bIdl4P/k5eXde++90dfHOVgxGVx66aU5OTn1rmzw/+445iCwcJxnx5+SNXzVVVdFX/m73/2uCXx2QdwhxPPRzfHjx2/btu2YtzznnHOirzzmJ/iT7VhliJrVXu+aAwcOLFy48GQe5Zlnnqn7QKdqDY8ZMyb6HdStW7dOnTrVZi/uNH3V1dXPPvtsr169Jk6cGH1+SF0N/gd4ubm5qbKkr732WvQJgh06dKh3zfz5809yQG5paemKFStO+RrOz8+PfksghPDYY4/dfvvtMc4UCiGsWbPm2muv9Z91iDuhCfznFU8++eTXv/71goKCu+++u7CwcOvWrQcPHqyuri4rK3vllVeGDx8enZ7s7OwePXok+aKVl5eXlJTcf//9Df5XedHjZU7ymMzR7uSUrOH7778/Kysr+vq5c+d279595syZq1evLisrq6qqOnjw4LZt2xYvXjxjxoyvfvWrgwYNKiwsjPH/uOJsGZLrE6ohhDZt2tS9k/Xr15/wNjZp0qTUHT8Q8dRTT9W9twb/G7xZs2bFfg7R8yDbtGnz6aeffklr+LjOklq2bFmDcwjisW3bNq9QZ8sQmuE4yQbfAAwp9VHVm266KRzrvdCxY8fGvp/oG5SXl0ePcT8la3jYsGHPPPPMaaedZot1WAbi2v0vLCw8++yzU3cROnfu/OKLL9Y9u/zIkSPPPvtsiBoE36tXr9h3NXTo0DPPPDOxh3cSuIZvvPHGtWvX9unTx3Yr7jQj+fn5CxcuvPnmm9u3bx/iPsdu/fr1l1xySeqevz9+/Pjo3v3jH/+IPoh0zN32EEJ6evqoUaPqXfnmm29GzpBJhjVcUFDw73//e+7cufEkPi0t7dJLL128eHFeXp4XSBLyPzER4vyMz4gRI0aMGFFdXb1hw4ZVq1YVFRVt2bJl+/btBw8e/Oyzz1q2bJmVlZWdnZ2fn3/xxRePHTu2e/fuKbSAaWlprVu3zsrK6tSpU58+fQYNGjRy5MhOnTqF+M5Pb3AQfGjoyMzcuXPD//+m17x582bOnJkkazgzM3PixIm33XbbunXrVq5cuXLlyq1bt+7du3fv3r1Hjhxp3759p06d+vbtO3DgwGuvvTb6A7ok0SbtnW6A4LAMAOIOgLgDIO4AiDuAuAMg7gCIOwDiDoC4A4g7AOIOgLgDIO4AiDsA4g4g7gCIOwDiDoC4AyDuAOIOgLgDIO4AiDsA4g6AuAOIOwDiDoC4AyDuAIg7gLgDIO4AiDsA4g6AuAMg7gDiDoC4AyDuAIg7AOIOIO4AiDsA4g5AI/sfR6UuNxnwLpIAAAAASUVORK5CYII="},
+  2:{nama:"PAPI Kostick", url:"https://ssi-rekrut.vercel.app/papikopstik.html", qr:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAJYCAIAAAAbgoPVAAAgRklEQVR42u3deXAUdcL44R4IIEIgoCEqIHIIcojo4oGiglosKIKciq64yiqirC6F1y77ehTsluuquIeKFKiIrqKwBQJanBJORRQRggi4gMgqIqdySY7fH6k3b36ZIQQyNDPJ8/yVTGa6e7onn3R6ur8TycvLCwAoWypYBQDiDoC4AyDuAIg7AOIOIO4AiDsA4g6AuAMg7gDiDoC4AyDuAIg7AOIOgLgDiDsA4g6AuAMg7gCIO4C4AyDuAIg7AOIOgLgDIO4A4g5AskqxCsqJu+++e8eOHSW5Z+3atUeNGhUEwU033ZSbm1vMPZ966qmzzjqr4Nu9e/fOnDnzk08+2bJly/79+ytXrly1atXq1atnZGRkZGTccMMNNWvWPLYliSkvL2/Tpk2ff/55VlbWN998s3v37pycnNTU1IYNG7Zv3759+/aRSKQkcyn8NCORSMWKFatUqVK9evU6deo0atSoffv2DRo0KObh33333X333Vf4lmeeeaZ+/frFz6hgdlWrVk1PT2/evHmnTp3q1atXzENGjhxZt27dYpYkXisEcYf/88033wwfPnznzp0Ftxw4cODAgQM7d+7cvHlzEARXXnllftzjZf369cOGDSty465du5YvX758+fIPPvjg4YcfrlKlylFNMy8vLzs7Ozs7e+/evVu3bl25cuWUKVPOO++8e+65p1atWjEfkpmZWeSW+fPn33LLLSWc3b59+zZt2rRp06ZZs2YNHjz4sssuS6gVgriT6IrsAr/66qvvvfde/te//OUvBwwYUPzDi99tzMvLGzlyZH7ZU1NTBw4c2Lx58ypVqnz77bdLly6dMWPGnj174rUk0a644orrr7++Tp06X3zxxahRo3bt2hUEwapVq1555ZW77777qCY1cuTIM844Y+/evevXr58+ffqKFSuCIFixYsVDDz00fPjw0047LfqJz58/Pzru/fr1q1ChwhHX565du6ZPnz5lypQgCHJyckaPHt2mTZtq1aqVclvHcYUQOOZOebZ27dr83fMgCG644YaLLrooNTW1cuXKDRo06NOnz/PPP9+1a9fiY3dsKlWqdP/99w8ePLhBgwZVq1a94IILBg0aVHifet++fUc7zUgkUr169TZt2gwbNuzaa6/Nv3H37t1/+ctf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Nm/ePPohCxYsGDZsWPTtKSkpgwYNmj9//g8//HDgwIGvv/56/PjxF110URDrDdiePXsWeYt17dq1n3/+eZF7NmvWbOzYsWvXrt27d292dvb27duzsrLeeOON++67r3HjxjGfUf67rNE2b94cfecbb7zxcP99/+pXvzralblx48bevXsfOnQo+kfp6emPPvrowoULt27deujQoV27dn311VeTJ0/+/e9/37Rp03A2HIE3VJPrmHvMQ5/9+vWLvuf1119f5G4PPvhgkftcffXV0dUYPXp0mAsW2jH3nTt3xozvmWee+dVXXx1ugpdffnn0Q2rXrv3xxx9H3zk3NzfmX4IgCP71r38VvufEiROL3KFWrVrbt28v5ql9/vnnv/3tbx9//PGSrIejjfsxbJFbbrkl5jP99a9//dNPPxUz/cWLF3ft2nXjxo3HdcPhDdWyEPeY++OtW7cufJ/s7OzTTz+9yH1eeeWVRx99tMiNl156aZgLFk7cf/jhh/PPPz/6R40aNSpSmcKidxWDIIhEInPnzi1mGWJWr0WLFoXvE/3ew+WXXx7HF8/xjntWVlaFCjH+ZR84cGAibDi8oVpG1K9fP/rGnTt3Fv52xowZ3377beFbTjrppJ49e0aXaPHixevWrQttwULw/fffd+zYcfny5UHUCYuZmZkNGjQ43AOnTJkSfWOvXr06duxYzOyeeeaZ6FOSVq9e/dVXXxV8W6NGjSJ3WLFiRcwiJ6aJEydGn8vfpEmTv//974mw4XDMvYz4+uuvo2+sVatW4W/HjRtX5A7dunWrUaNG06ZN27ZtW+RH0Xc+fgsWgi5duqxcuTKIOvV+/vz59erVK+aBc+bMib7xjjvuKH52GRkZXbt2LX5q5513XvRh5QsvvPDxxx//6KOPijmjKUG8//770TcOHTq0mBNtw9xwiHsZ8cwzz0TfWHi/ZteuXdE7oQX77NFvpr322mtHdY3lMS/Yifrj17p168zMzNNOO62YR+Xk5ES/5xmJRC677LIjzrF9+/bRN3766aeFCxV96t7WrVufeOKJSy65pHr16q1aterXr99TTz21aNGigwcPJtp7bDEPuMX8kxb+hkPck97333//wQcfdO7c+a233or+aefOnYNCJyMXCUTt2rW7dOmS//VNN91UsWLFwj/dvHnz3LlzQ1iwE+L888+fO3duenp68XfLf3sziDo9I/qIShDritwg1hHkwt/+85//PNx+7qFDh7Kyst56662HH364ffv2derUufXWWz/88MMEeeFt3749Ozu7yI116tQ53nvTJdxwiHtSSk9PLxhJIyMj46qrrpoxY0YQ61LsG2+8MTj82et9+/atVKlSwWGEa665ppRHZo5twYITdBHAKaeccsS7xTwfPy0trSSziHm3IhNs167dlClTSnKQas+ePa+//nq7du169+4d/jsWR/wrle/UU09NkA2HuJdlTz75ZMGvwZo1a5YuXXq4YzIxvw2C4N///vePP/54XBfsRLnttttiHjIuiUgkcsx3i/4/oHPnzmvWrBkyZEgJ34eYNGlSx44dj8d2Kb0SrpkTteEQ97LgiSeeGDhwYDG77WeddVaRA8c9evQ4+eSTC9+yb9++t99++7gu2Ily4MCBHj16TJs2LTjSKF1BrIuwSjKLmPvXMY8n1KlT59lnn/3222+nTZv2wAMPXHrppdWrVy9myitWrBgxYsQJ//exhP/onJANh7iXQeecc86sWbMKn7qem5tbeDTXfDfffHOR/azq1atHn2gcx6EIohcsTFWqVClyy8GDB3v16jV58uTi4x69N7ply5aS7DivWbPmqA5cVKlS5brrrvvrX/+6aNGi3bt3f/nlly+//HKvXr1iHpQfPXp0Tk7OCXyZ1a5du8ibNEEQbN269XDD+Ya84RD3pBeJRFJTU+vXr9+xY8cHH3wwMzPziy++KHL0fNasWdG/cn/+85+jx8J+8803i9xt4cKFhU/Nju+Chentt9+Ofhf0559/7tOnT/SVokGhAQZatWpV5Mbc3NxFixYdcY4LFy4MYr0fWKJfpwoVmjZtevvtt0+cOHHt2rUNGzaM/u8hnIG6ilnC6NNngyCI+z71sW04xD1I9rFlcnNz9+zZ8/XXX8+dO/epp5664oorgngPBFbyt1WPdsHCdOmll86cObNmzZpB1Gc+9OvXr5ixbmL+QXr55ZePuCqmTp1awqkVr0GDBjH/3dm6deuJXaUFp1oV9vTTT8f3DP1j3nCIexm3e/fuUv4D+9prr0W/DZiMLr744tmzZ0e/b5mdnX3LLbe88cYbMR8V85r4iRMnzp8/v5h5DR06NLpx55xzTpMmTQq+XblyZf/+/WOOFllE9KARMY9XhKx3797Rx6zWr18/ZMiQRNhwiHsZN2HChFIOx7pp06Z58+aVjbXRtm3bOXPmRL9NmpOT079//5j/o1x55ZXRlyzlf5pV4SuSCv/o8ccfHz9+fPSP/vjHPxaZ6fjx45s1azZgwIDoc5kKi37LJAiCjIyME7syW7ZsGXNUuBdeeOHOO+/ct29fMY9dsmRJt27dNm3adPw2HIFRIcvGwGGH065du9Jv3P79+yfIB+PFZWorVqyIebJHhQoVxowZEz3BefPmxTzJr1KlSvfee+/ChQt37Nhx8ODBzZs3v/HGG5dccknMdXjuuecW+YirIuOltGrVaujQoe++++66det2796dnZ39/fffv//++9ddd10Q62SVI35gVgijQm7YsCE1NTU4zAAMjz322KJFi77//vtDhw7t3r37P//5z5QpU/7whz8UfKbg0X4S09FuOIwKWWbjHvPTrocPH178o+68884iD6lWrdqPP/5YZuKel5e3atWqmHu+kUjkxRdfjJ5mKU89rF279rp164pMM3owrJIbNGhQIgz5m5eXN2PGjJSUlGN7FsfwMXtHu+EwKmTZFPPf1T59+hT/qOg77N27t4ydmdCyZct58+ZFH8vOy8u75557nn/++SK3Dxs27K677jq2edWoUWPSpEmFj7aXUo0aNU7UGaXROnXq9Nprrx3tR8uGtuFwzL0Mys3NjT7y27p164J/ig+nY8eO0Qc3j/dn7wUn4oKAzMzM6LFQ8vLyBg8eHP251S+99NKoUaOO9m3Mc889d9myZR06dIjXYlerVm3q1KkJNWxWv379li5degwfkB3OhkPcy5o5c+ZE/2N+xN32IAhSUlJ69OhR5Mb58+eX5LyO5JI/JviZZ54Z/aMhQ4Y8/fTTQdTHUGRlZQ0cOLAkO6qNGzd+8cUXP/7447PPPvtwO6GTJ0++5ZZbos/zCw5/9uHy5ctP+HmlMf+Gffrpp2PGjClJ4iORyJVXXvnuu+8e8+CgR7vhKI0UqyBIhmMyffv2Lclj+/TpM2bMmCK7RePGjXv88cfL2Fpq1KhRZmbmVVddFf2n68EHHzx06NDvf//7IskeNWrUiBEjZs+ePX/+/GXLlm3btm379u379++vVatW7dq1zzzzzMsvvzz/HJvoaziD///92O7du3fv3j0nJ2fFihULFy78/PPP161bt3Hjxj179vz0008VK1ZMTU1NT09v2bJl27Zt+/Tp06hRo4Rdk1WqVBkwYMAdd9yxbNmyBQsWLFiwYP369Tt27NixY0dubm7NmjXPOOOM1q1bt2vXrlu3bnXr1g15w3HMImXjVGgAAodlAMQdAHEHQNwBEHcAxB1A3AEQdwDEHQBxB0DcARB3AHEHQNwBEHcAxB0AcQcQdwDEHQBxB0DcARB3AMQdQNwBEHcAxB0AcQdA3AHEHQBxB0DcARB3AMQdAHEHEHcAxB0AcQdA3AEQdwBxB0DcARB3AMQdAHEHQNwBxB2AJPL/ALqZSO9nVYz4AAAAAElFTkSuQmCC"}
+};
 
 /* Spreadsheet hasil test online (sheet "hasil", gid 1267186563).
    Spreadsheet harus dibagikan: "Siapa saja yang memiliki link bisa melihat". */
@@ -606,7 +669,7 @@ function hariDari(s){const d=new Date(s+"T00:00:00");return isNaN(d)?"":HARI[d.g
 function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 
 /* navigasi */
-const SUBVIEWS = ["alur","tpl","iklan","tes","hasil","wwc"];
+const SUBVIEWS = ["alur","tpl","iklan","tes","hasil","papi","wwc"];
 let hasilLoaded = false;
 $("#nav").addEventListener("click",e=>{
   const b=e.target.closest("button[data-view]");if(!b)return;
@@ -615,6 +678,7 @@ $("#nav").addEventListener("click",e=>{
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.view));
   $("#subnav").hidden=!SUBVIEWS.includes(b.dataset.view);
   if(b.dataset.view==="hasil"&&Date.now()-hasilTs>60000){hasilLoaded=true;loadHasil()}
+  if(b.dataset.view==="papi"&&Date.now()-papiTs>60000)loadPapi();
   if(b.dataset.view==="iklan"&&window.iklanDraw)window.iklanDraw();
   $(".main").scrollTop=0;
 });
@@ -655,7 +719,7 @@ async function load(){
   try{
     const r=await fetch(API_URL+"?t="+Date.now());
     const j=await r.json();
-    if(!j.ok)throw new Error(j.error);
+    if(!j.ok||!Array.isArray(j.rows))throw new Error(j.error||"Balasan bukan data jadwal");
     rows=j.rows;$("#banner").hidden=true;
     try{localStorage.setItem(JADWAL_CACHE_KEY,JSON.stringify({t:Date.now(),rows}))}catch(e){}
   }catch(e){
@@ -737,14 +801,15 @@ const TAHAP = [
   {judul:"Filter database lowongan", isi:"Data lowongan dan kebutuhan tiap COU/Sentra disaring untuk memastikan posisi yang dibuka sesuai surat permintaan.", tombol:"Buka database lowongan", link:"datapelamar.html"},
   {judul:"Checker", isi:"Berkas dan data pelamar diperiksa terhadap kriteria kebutuhan. Hanya pelamar yang lolos pemeriksaan maju ke tahap berikutnya.", tombol:"Buka checker", link:"https://checker-hcc.vercel.app/"},
   {judul:"Wawancara", isi:"Pelamar yang lolos diundang interview sesuai tanggal, hari, jam dan COU/Sentra pada Jadwal Rekrut.", tombol:"Lihat jadwal wawancara", link:""},
-  {judul:"Test online", isi:"Pelamar mengerjakan tes secara online. Tautan tes dibagikan kepada peserta yang sudah diwawancara.", tombol:"Mulai test online", link:"soal.html"},
+  {judul:"Test online", isi:"Ada 2 test online: Test Basic dan PAPI Kostick. Tautan tes dibagikan kepada peserta yang sudah diwawancara.", tombol:"Lihat 2 test online", view:"tes"},
   {judul:"Penerimaan", isi:"Hasil wawancara dan tes ditetapkan, lalu pengumuman penerimaan disampaikan kepada pelamar.", tombol:"Lihat pengumuman", link:""},
   {judul:"Upload dokumen", isi:"Pelamar yang diterima mengunggah dokumen kepegawaian yang diminta.", tombol:"Upload dokumen", link:""},
   {judul:"Onboarding", isi:"Pegawai baru mengikuti pengenalan perusahaan dan mulai bertugas di COU/Sentra penempatan.", tombol:"Buka onboarding", link:"https://portal-training.vercel.app/portal.html"}
 ];
 $("#timeline").innerHTML=TAHAP.map((t,i)=>`<li class="tl"><div class="dot">${i+1}</div><div class="body">
   <span class="lbl">STEP ${i+1}</span><h3>${esc(t.judul)}</h3><p>${esc(t.isi)}</p>
-  ${t.link?`<a class="btn primary" href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.tombol)}</a>`
+  ${t.view?`<button type="button" class="btn primary" data-go="${t.view}">${esc(t.tombol)}</button>`
+          :t.link?`<a class="btn primary" href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.tombol)}</a>`
           :`<a class="btn" aria-disabled="true" role="link" title="Link belum diisi">${esc(t.tombol)}</a>`}
 </div></li>`).join("");
 
@@ -936,25 +1001,31 @@ $("#lnkIklan").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e
 })();
 
 /* ====== ALAMAT TEST ONLINE: barcode, perbesar, download, salin ====== */
-$("#qrThumb").src=QR_SRC;
-$("#qrBig").src=QR_SRC;
-$("#qrDl1").href=QR_SRC;
-$("#qrDl2").href=QR_SRC;
-const bukaQr=()=>$("#dlgQr").showModal();
-$("#qrOpen").addEventListener("click",bukaQr);
-$("#qrOpen2").addEventListener("click",bukaQr);
+for(const n in TES){
+  $("#qrThumb"+n).src=TES[n].qr;
+  $("#qrDl"+n+"t").href=TES[n].qr;
+}
+document.querySelectorAll("[data-qr]").forEach(el=>el.addEventListener("click",()=>{
+  const n=el.dataset.qr,t=TES[n];
+  $("#qrBig").src=t.qr;
+  $("#qrBig").alt="Barcode "+t.nama+" (diperbesar)";
+  $("#qrUrl").textContent=t.url;
+  $("#qrDl2").href=t.qr;
+  $("#qrDl2").download="barcode-test-"+n+"-ssi.png";
+  $("#dlgQr").showModal();
+}));
 /* klik di luar kotak dialog (area gelap) menutup gambar */
 $("#dlgQr").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
-$("#btnSalin").addEventListener("click",async()=>{
-  const b=$("#btnSalin");
-  try{await navigator.clipboard.writeText(URL_TEST);b.textContent="Tersalin"}
+document.querySelectorAll("[data-salin]").forEach(b=>b.addEventListener("click",async()=>{
+  const url=b.dataset.salin;
+  try{await navigator.clipboard.writeText(url);b.textContent="Tersalin"}
   catch(err){
-    const t=document.createElement("textarea");t.value=URL_TEST;document.body.appendChild(t);t.select();
+    const t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();
     try{document.execCommand("copy");b.textContent="Tersalin"}catch(e2){b.textContent="Gagal menyalin"}
     t.remove();
   }
   setTimeout(()=>{b.textContent="Salin alamat"},2000);
-});
+}));
 
 /* ====== HASIL TEST ONLINE (dari Google Sheets, sheet "hasil") ====== */
 let hasil=[];
@@ -1048,10 +1119,58 @@ function renderHasil(){
 $("#qh").addEventListener("input",renderHasil);
 $("#btnRefreshHasil").addEventListener("click",()=>loadHasil(true));
 
+/* ====== HASIL TEST PAPI KOSTICK (sheet "Laporan") ======
+   Data diambil lewat Apps Script PAPI. */
+const PAPI_API_URL="https://script.google.com/macros/s/AKfycby7Uaj7zaK0h6xHdHME-mGGaJYcGVClftAmC8-hkzOFv49t1ee1FRiTnw8erd4wqSDh/exec";
+let papiHead=[], papi=[], papiBusy=false, papiTs=0;
+function pesanPapi(t){const b=$("#bannerPapi");b.hidden=!t;b.textContent=t}
+async function loadPapi(){
+  if(papiBusy)return;
+  papiBusy=true;
+  $("#btnRefreshPapi").disabled=true;
+  pesanPapi(papi.length?"Memperbarui data...":"Memuat data...");
+  try{
+    const r=await fetch(PAPI_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"laporan"})});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.message==="Biodata belum lengkap"?"Apps Script PAPI belum diperbarui (deploy versi baru).":j.message);
+    if(!Array.isArray(j.values))throw new Error("Balasan server tidak dikenali.");
+    papiHead=j.values[0]||[];
+    papi=j.values.slice(1).filter(r=>r[2]).reverse(); /* terbaru di atas */
+    pesanPapi("");
+    papiTs=Date.now();
+    renderPapi();
+  }catch(err){
+    pesanPapi("Gagal memuat: "+err.message);
+  }finally{
+    papiBusy=false;
+    $("#btnRefreshPapi").disabled=false;
+  }
+}
+/* urutan kolom Laporan: 0 Waktu, 1 ID, 2 Nama, 3 Pendidikan, 4 Jurusan, 5 Jabatan, 6 Kekuatan, 7 Rendah, 8+ aspek */
+function renderPapi(){
+  const q=$("#qp").value.trim().toLowerCase();
+  const list=papi.map((r,i)=>[r,i]).filter(([r])=>!q||[r[2],r[3],r[4],r[5]].join(" ").toLowerCase().includes(q));
+  $("#tbPapi").innerHTML=list.map(([r,i])=>`<tr><td class="num">${esc(r[0])}</td><td><b>${esc(r[2])}</b></td><td>${esc(r[5])}</td><td>${esc(r[3])}<br>${esc(r[4])}</td>
+    <td class="teks">${esc(r[6])}</td><td class="teks">${esc(r[7])}</td><td><button type="button" class="btn sm" data-papi="${i}">Lihat</button></td></tr>`).join("");
+  $("#emptyPapi").hidden=list.length>0;
+  $("#countPapi").textContent=list.length+" pelamar";
+}
+$("#btnRefreshPapi").addEventListener("click",loadPapi);
+$("#qp").addEventListener("input",renderPapi);
+$("#tbPapi").addEventListener("click",e=>{
+  const b=e.target.closest("[data-papi]");if(!b)return;
+  const r=papi[+b.dataset.papi];
+  $("#papiNama").textContent=r[2];
+  $("#papiRinci").innerHTML=papiHead.slice(8).map((h,i)=>`<dt>${esc(h)}</dt><dd>${esc(r[8+i])}</dd>`).join("");
+  $("#dlgPapi").showModal();
+});
+$("#papiTutup").addEventListener("click",()=>$("#dlgPapi").close());
+
 load();
 /* muat data hasil test di latar belakang agar tabel sudah siap saat menu dibuka */
 {const cache=bacaCache();if(cache){hasil=cache.data;renderHasil()}}
 setTimeout(()=>{hasilLoaded=true;loadHasil()},600);
+setTimeout(loadPapi,900);
 </script>
 </body>
 </html>

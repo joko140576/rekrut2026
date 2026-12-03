@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Kepribadian PAPI Kostick</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{--biru:#1d4ed8;--tua:#0f172a;--abu:#64748b;--garis:#e2e8f0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f1f5f9;color:var(--tua);line-height:1.5}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:32px 16px 56px;text-align:center}
+  header h1{margin:0 0 8px;font-size:1.7rem}
+  header p{margin:0 auto;max-width:600px;opacity:.9}
+  main{max-width:760px;margin:-32px auto 32px;padding:0 16px}
+  .card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+  .hide{display:none}
+  h2{margin:0 0 16px;font-size:1.25rem}
+  label.field{display:block;font-weight:600;margin-bottom:14px}
+  input,select{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
+  button{background:var(--biru);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer}
+  button.alt{background:#e2e8f0;color:var(--tua)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+  .bar{height:8px;background:var(--garis);border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--biru);transition:width .25s}
+  .opt{display:flex;gap:12px;border:1px solid var(--garis);border-radius:10px;padding:13px;margin-bottom:10px;cursor:pointer}
+  .opt input{width:auto;display:inline;margin:4px 0 0}
+  .opt.sel{border-color:var(--biru);background:#eff6ff}
+  .muted{color:var(--abu);font-size:.9rem}
+  .error{color:#b91c1c;margin:12px 0 0}
+  .chart{position:relative;height:min(620px,95vw);margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--garis);vertical-align:top}
+  .top{background:#eff6ff;border-radius:10px;padding:12px 16px;margin:16px 0}
+  @media (max-width:600px){.card{padding:18px}table{font-size:.8rem;table-layout:fixed;overflow-wrap:break-word}th:nth-child(2),td:nth-child(2){display:none}}
+  @media print{header{padding:12px;background:none;color:#000}main{margin:0 auto}.card{box-shadow:none}button{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tes Kepribadian PAPI Kostick</h1>
+  <p>PAPI Kostick memetakan preferensi perilaku kerja ke dalam 20 aspek, terdiri dari peran (role) dan kebutuhan (need).</p>
+</header>
+
+<main>
+  <!-- Sesi 1 -->
+  <section class="card" id="s1">
+    <h2>Sesi 1: Biodata</h2>
+    <form id="bio">
+      <label class="field">Nama lengkap<input name="nama" required maxlength="100" autocomplete="name"></label>
+      <label class="field">Pendidikan terakhir
+        <select name="pendidikan" required>
+          <option value="">Pilih pendidikan</option>
+          <option>SMA/SMK</option><option>D1/D2</option><option>D3</option>
+          <option>D4/S1</option><option>S2</option><option>S3</option>
+        </select>
+      </label>
+      <label class="field">Jurusan<input name="jurusan" required maxlength="100"></label>
+      <label class="field">Jabatan yang dilamar<input name="jabatan" required maxlength="100"></label>
+      <p class="muted">Data dan jawaban Anda akan disimpan oleh penyelenggara tes untuk keperluan seleksi.</p>
+      <button type="submit">Mulai Tes</button>
+    </form>
+  </section>
+
+  <!-- Sesi 2 -->
+  <section class="card hide" id="s2">
+    <h2>Sesi 2: <span id="nomor"></span></h2>
+    <div class="bar"><div id="progress"></div></div>
+    <p>Pilih satu pernyataan yang <b>paling menggambarkan diri Anda</b>. Tidak ada jawaban benar atau salah.</p>
+    <div id="options" role="radiogroup"></div>
+    <p class="error" id="error" role="alert"></p>
+    <div class="nav">
+      <button type="button" class="alt" id="prev">Sebelumnya</button>
+      <button type="button" id="next">Berikutnya</button>
+    </div>
+  </section>
+
+  <!-- Hasil -->
+  <section class="card hide" id="s3">
+    <h2>Profil Kepribadian Anda</h2>
+    <p id="identitas"></p>
+    <div class="chart"><canvas id="radar" aria-label="Radar chart 20 aspek kepribadian"></canvas></div>
+    <div class="top" id="dominan"></div>
+    <table>
+      <thead><tr><th>Aspek</th><th>Kelompok</th><th>Menggambarkan</th><th>Skor (0-4)</th></tr></thead>
+      <tbody id="rincian"></tbody>
+    </table>
+    <p class="muted">Skor menunjukkan kecenderungan relatif, bukan baik atau buruk. Ini versi singkat dengan soal buatan sendiri, bukan alat tes PAPI Kostick resmi, sehingga tidak boleh menjadi satu-satunya dasar keputusan.</p>
+    <button type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+  </section>
+</main>
+
+<script>
+// GANTI dengan URL Web App dari Apps Script (berakhiran /exec)
+const EXEC_URL = 'https://script.google.com/macros/s/AKfycbzcRIn7XQUQCl3t7Y1acUx0x_yfJ2FP0O_sxa6Lct5A9jJneFDPz2kEvJTDfyCXuCWU/exec';
+
+const QUESTIONS = [
+  ["Saya rela mengerahkan tenaga ekstra agar pekerjaan beres", "Saya nyaman ditunjuk menjadi ketua tim", "Saya terbiasa bekerja dengan tempo cepat", "Saya memeriksa ulang angka dan data dengan cermat"],
+  ["Saya dapat memutuskan dengan cepat saat situasi mendesak", "Saya senang pekerjaan yang membuat saya banyak bergerak", "Saya menyusun jadwal sebelum mulai bekerja", "Saya biasanya mengambil inisiatif mengarahkan kelompok"],
+  ["Saya mudah memulai obrolan dengan orang baru", "Saya tetap tenang saat menghadapi tekanan", "Saya tidak ragu memilih di antara beberapa alternatif", "Saya bersemangat saat dikejar tenggat waktu"],
+  ["Saya ingin menyelesaikan satu tugas sebelum memulai yang lain", "Saya cepat berpindah ke tugas berikutnya", "Saya rutin meluangkan waktu untuk kegiatan fisik", "Saya suka memahami konsep di balik suatu masalah"],
+  ["Saya lebih segar bekerja di lapangan daripada duduk terus", "Saya senang memperluas jaringan pertemanan", "Saya cepat menemukan kesalahan kecil", "Saya menetapkan target yang tinggi untuk diri sendiri"],
+  ["Saya menganalisis penyebab sebelum bertindak", "Saya menjaga meja dan berkas tetap rapi", "Saya senang membagi tugas kepada anggota tim", "Saya menikmati acara yang mempertemukan banyak orang"],
+  ["Saya berpikir dulu sebelum menunjukkan perasaan", "Saya senang tampil di depan banyak orang", "Saya senang merancang gagasan dan strategi", "Saya menikmati tugas yang menuntut ketelitian"],
+  ["Saya lebih senang bekerja bersama tim daripada sendiri", "Saya memperhatikan rincian yang sering terlewat orang lain", "Saya bekerja mengikuti urutan yang sistematis", "Saya merasa terganggu jika ada pekerjaan yang menggantung"],
+  ["Saya membuat daftar tugas agar semuanya tertata", "Saya mampu menahan diri ketika sedang kesal", "Saya ingin hasil kerja saya lebih baik dari sebelumnya", "Saya ingin memiliki hubungan yang akrab dengan rekan kerja"],
+  ["Saya bertahan sampai tugas benar-benar tuntas", "Saya ingin memastikan orang lain bekerja sesuai arahan", "Saya antusias mencoba cara kerja baru", "Saya jarang memperlihatkan kepanikan kepada orang lain"],
+  ["Saya suka jika ide saya menjadi pusat perhatian", "Saya berani menyampaikan ketidaksetujuan secara terbuka", "Saya menyelesaikan sendiri apa yang sudah saya mulai", "Saya terpacu oleh persaingan yang sehat"],
+  ["Saya berusaha memenuhi harapan atasan", "Saya ingin dikenal karena prestasi saya", "Saya suka membimbing dan mengawasi pekerjaan rekan", "Saya merasa penting untuk diterima dalam kelompok"],
+  ["Saya nyaman meminta orang lain memperbaiki hasil kerjanya", "Saya menikmati pujian di depan umum", "Saya peka terhadap perasaan teman dekat", "Saya nyaman bekerja dengan prosedur yang jelas"],
+  ["Saya menjaga kekompakan dengan rekan satu tim", "Saya cepat bosan dengan rutinitas yang sama", "Saya menikmati hari yang penuh dengan pekerjaan menantang", "Saya berani tampil berbeda agar diingat"],
+  ["Saya mempertahankan pendapat yang saya yakini benar", "Saya senang bertanggung jawab atas hasil kerja tim", "Saya senang terlibat dalam kegiatan bersama", "Saya senang menjadi tempat orang bercerita"],
+  ["Saya berani mengambil keputusan meski informasinya terbatas", "Saya menghargai perhatian pribadi dari orang sekitar", "Saya menyambut perubahan sebagai peluang", "Saya mendukung keputusan pimpinan setelah ditetapkan"],
+  ["Saya senang mendapat tugas yang bervariasi", "Saya tidak menghindari konflik yang perlu diselesaikan", "Saya ingin tahu batasan tugas sebelum memulai", "Saya tidak betah jika pekerjaan berjalan lambat"],
+  ["Saya senang membantu atasan mencapai tujuannya", "Saya tetap berusaha keras walaupun tidak ada yang mengawasi", "Saya memiliki stamina yang baik sepanjang hari", "Saya menegur langsung jika ada yang keliru"],
+  ["Orang lain sering meminta saya memimpin diskusi", "Saya cepat akrab di lingkungan baru", "Saya menjaga nama baik pimpinan dan organisasi", "Saya lebih tenang jika ada petunjuk tertulis"],
+  ["Saya tertarik mempelajari teori yang mendasari pekerjaan", "Saya meminta arahan ketika instruksi belum jelas", "Saya dikenal sebagai orang yang tekun bekerja", "Saya lebih suka segera memutuskan daripada menunda"]
+];
+// [kode, nama, kelompok, deskripsi]
+const SCALES = [
+  ["N", "Menuntaskan Tugas", "Arah Kerja", "kebutuhan menyelesaikan tugas sampai selesai"],
+  ["G", "Pekerja Keras", "Arah Kerja", "kesungguhan bekerja keras"],
+  ["A", "Hasrat Berprestasi", "Arah Kerja", "dorongan mencapai hasil terbaik"],
+  ["L", "Peran Pemimpin", "Kepemimpinan", "kenyamanan berperan sebagai pemimpin"],
+  ["P", "Mengatur Orang", "Kepemimpinan", "kebutuhan mengendalikan orang lain"],
+  ["I", "Pengambil Keputusan", "Kepemimpinan", "kemudahan mengambil keputusan"],
+  ["T", "Tempo Kerja", "Aktivitas", "kecepatan dan kesibukan dalam bekerja"],
+  ["V", "Energi Fisik", "Aktivitas", "kesukaan pada aktivitas fisik"],
+  ["X", "Ingin Diperhatikan", "Sifat Sosial", "kebutuhan mendapat perhatian"],
+  ["S", "Pergaulan Luas", "Sifat Sosial", "minat menjalin relasi sosial"],
+  ["B", "Diterima Kelompok", "Sifat Sosial", "kebutuhan menjadi bagian dari kelompok"],
+  ["O", "Kedekatan Pribadi", "Sifat Sosial", "kebutuhan akan hubungan yang hangat"],
+  ["R", "Pemikir Teoritis", "Gaya Kerja", "kecenderungan berpikir konseptual"],
+  ["D", "Ketelitian Detail", "Gaya Kerja", "minat bekerja dengan hal rinci"],
+  ["C", "Keteraturan", "Gaya Kerja", "kerapian dan keteraturan"],
+  ["Z", "Suka Perubahan", "Temperamen", "kebutuhan akan variasi dan perubahan"],
+  ["E", "Pengendalian Emosi", "Temperamen", "kemampuan menahan ekspresi emosi"],
+  ["K", "Ketegasan", "Temperamen", "keberanian bersikap tegas"],
+  ["F", "Dukung Atasan", "Kepatuhan", "kesetiaan mendukung atasan"],
+  ["W", "Butuh Aturan", "Kepatuhan", "kebutuhan akan aturan dan arahan"]
+];
+
+const $ = id => document.getElementById(id);
+const answers = Array(QUESTIONS.length).fill(null);
+let biodata = null, current = 0, submissionId = null, sending = false;
+
+function show(id) {
+  ['s1','s2','s3'].forEach(s => $(s).classList.toggle('hide', s !== id));
+  window.scrollTo(0, 0);
+}
+
+$('bio').addEventListener('submit', e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  for (const k in data) data[k] = data[k].trim();
+  if (Object.values(data).some(v => !v)) return alert('Mohon lengkapi semua biodata.');
+  biodata = data;
+  submissionId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  show('s2');
+  render();
+});
+
+function render() {
+  $('nomor').textContent = 'Soal ' + (current + 1) + ' dari ' + QUESTIONS.length;
+  $('progress').style.width = (answers.filter(a => a !== null).length / QUESTIONS.length * 100) + '%';
+  $('error').textContent = '';
+  $('options').innerHTML = '';
+  QUESTIONS[current].forEach((text, i) => {
+    const label = document.createElement('label');
+    label.className = 'opt' + (answers[current] === i ? ' sel' : '');
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'jawaban';
+    radio.checked = answers[current] === i;
+    radio.addEventListener('change', () => {
+      answers[current] = i;
+      render();
+      $('options').querySelectorAll('input')[i].focus();
+    });
+    label.append(radio, 'ABCD'[i] + '. ' + text);
+    $('options').append(label);
+  });
+  $('prev').disabled = current === 0 || sending;
+  $('next').disabled = answers[current] === null || sending;
+  $('next').textContent = current === QUESTIONS.length - 1 ? 'Kirim Jawaban' : 'Berikutnya';
+}
+
+$('prev').onclick = () => { current--; render(); };
+$('next').onclick = () => {
+  if (current < QUESTIONS.length - 1) { current++; render(); }
+  else submit();
+};
+
+async function submit() {
+  if (!EXEC_URL.startsWith('https://')) {
+    $('error').textContent = 'URL exec belum diisi. Lihat variabel EXEC_URL di index.html.';
+    return;
+  }
+  sending = true;
+  render();
+  $('next').textContent = 'Mengirim...';
+  $('options').querySelectorAll('input').forEach(r => r.disabled = true);
+  try {
+    // text/plain agar tidak memicu preflight CORS di Apps Script
+    const res = await fetch(EXEC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ id: submissionId, biodata, answers })
+    });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.message);
+    sending = false;
+    showResult(out.scores);
+  } catch (err) {
+    sending = false;
+    render();
+    $('error').textContent = 'Gagal mengirim: ' + err.message + '. Periksa koneksi lalu coba lagi.';
+  }
+}
+
+function showResult(scores) {
+  show('s3');
+  $('identitas').textContent = [biodata.nama, biodata.pendidikan + ' ' + biodata.jurusan, 'Melamar: ' + biodata.jabatan].join(' | ');
+
+  $('rincian').innerHTML = SCALES.map(([c, nama, grup, desk]) =>
+    `<tr><td><b>${c}</b> - ${nama}</td><td>${grup}</td><td>${desk}</td><td><b>${scores[c]}</b></td></tr>`).join('');
+
+  const top = SCALES.filter(s => scores[s[0]] >= 2).sort((a, b) => scores[b[0]] - scores[a[0]]).slice(0, 5);
+  $('dominan').innerHTML = top.length
+    ? '<b>Kecenderungan menonjol:</b><ul>' + top.map(s => `<li>${s[1]}: ${s[3]} (${scores[s[0]]}/4)</li>`).join('') + '</ul>'
+    : 'Jawaban Anda tersebar merata, tidak ada aspek yang sangat menonjol.';
+
+  if (!window.Chart) {
+    $('radar').parentElement.textContent = 'Grafik gagal dimuat. Lihat tabel skor di bawah.';
+    return;
+  }
+  const mobile = window.innerWidth < 600;
+  new Chart($('radar'), {
+    type: 'radar',
+    data: {
+      labels: SCALES.map(s => mobile ? s[0] : s[1] + ' (' + s[0] + ')'),
+      datasets: [{ label: 'Skor', data: SCALES.map(s => scores[s[0]]),
+        backgroundColor: 'rgba(37,99,235,.22)', borderColor: '#1d4ed8', pointBackgroundColor: '#1d4ed8' }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { r: { min: 0, max: 4, ticks: { stepSize: 1 }, pointLabels: { font: { size: mobile ? 12 : 11 } } } }
+    }
+  });
+}
+</script>
+</body>
+</html>
