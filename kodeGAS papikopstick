@@ -1,0 +1,192 @@
+/**
+ * Backend Tes Kepribadian (model PAPI Kostick) - Google Apps Script
+ * Pasang lewat: Google Spreadsheet > Ekstensi > Apps Script
+ */
+const SHEET_NAME = 'Hasil';
+const LAPORAN_NAME = 'Laporan';
+
+// kode: [nama aspek, arti skor tinggi, arti skor sedang, arti skor rendah]
+const ARTI = {
+  N: ["Menuntaskan Tugas", "Gigih menyelesaikan tugas sampai tuntas", "Menyelesaikan tugas dengan cukup konsisten", "Cenderung fleksibel berpindah atau melimpahkan tugas sebelum selesai"],
+  G: ["Pekerja Keras", "Bersedia bekerja keras dan mengerahkan tenaga ekstra", "Berusaha sesuai tuntutan pekerjaan", "Cenderung bekerja secukupnya dan memilih cara yang hemat tenaga"],
+  A: ["Hasrat Berprestasi", "Ambisius dan mengejar target tinggi", "Punya dorongan berprestasi yang wajar", "Kurang terdorong oleh target atau persaingan"],
+  L: ["Peran Pemimpin", "Nyaman dan percaya diri memimpin", "Dapat memimpin bila diperlukan", "Lebih nyaman menjadi anggota daripada pemimpin"],
+  P: ["Mengatur Orang", "Senang mengarahkan dan mengawasi orang lain", "Dapat mengarahkan orang lain seperlunya", "Cenderung membiarkan orang lain bekerja dengan caranya sendiri"],
+  I: ["Pengambil Keputusan", "Cepat dan berani mengambil keputusan", "Mengambil keputusan dengan pertimbangan yang seimbang", "Cenderung berhati-hati atau menunda keputusan"],
+  T: ["Tempo Kerja", "Menyukai tempo kerja cepat dan sibuk", "Dapat menyesuaikan kecepatan kerja", "Lebih nyaman bekerja dengan tempo santai"],
+  V: ["Energi Fisik", "Aktif dan menyukai pekerjaan yang banyak bergerak", "Aktivitas fisiknya seimbang", "Lebih menyukai pekerjaan yang tidak banyak bergerak"],
+  X: ["Ingin Diperhatikan", "Senang tampil dan mendapat perhatian", "Dapat tampil bila diperlukan", "Rendah hati dan tidak suka menonjolkan diri"],
+  S: ["Pergaulan Luas", "Mudah bergaul dan membangun jaringan", "Bergaul secara wajar", "Cenderung pendiam dan selektif dalam bergaul"],
+  B: ["Diterima Kelompok", "Mengutamakan kebersamaan dan kerja tim", "Dapat bekerja dalam tim maupun sendiri", "Mandiri dan tidak bergantung pada kelompok"],
+  O: ["Kedekatan Pribadi", "Mengutamakan hubungan yang hangat dan akrab", "Menjaga kedekatan secara wajar", "Cenderung menjaga jarak dan bersikap profesional"],
+  R: ["Pemikir Teoritis", "Suka menganalisis dan berpikir konseptual", "Seimbang antara konsep dan praktik", "Lebih praktis daripada teoritis"],
+  D: ["Ketelitian Detail", "Teliti dan memperhatikan hal rinci", "Cukup teliti sesuai kebutuhan", "Lebih melihat gambaran besar daripada rincian"],
+  C: ["Keteraturan", "Rapi, terencana, dan sistematis", "Cukup teratur", "Fleksibel dan kurang terpaku pada kerapian"],
+  Z: ["Suka Perubahan", "Menyukai variasi dan hal baru", "Dapat menerima perubahan secara wajar", "Lebih nyaman dengan rutinitas yang stabil"],
+  E: ["Pengendalian Emosi", "Mampu menahan emosi dan tetap tenang", "Mengekspresikan emosi secara wajar", "Cenderung terbuka dan spontan mengekspresikan perasaan"],
+  K: ["Ketegasan", "Tegas dan berani menyampaikan ketidaksetujuan", "Dapat bersikap tegas bila diperlukan", "Cenderung menghindari konflik"],
+  F: ["Dukung Atasan", "Loyal dan berusaha mendukung atasan", "Mendukung atasan secara wajar", "Cenderung mandiri dan mengutamakan pandangan sendiri"],
+  W: ["Butuh Aturan", "Nyaman dengan aturan dan arahan yang jelas", "Dapat bekerja dengan atau tanpa arahan rinci", "Mandiri dan tidak terlalu membutuhkan arahan"]
+};
+
+// Kunci skoring: urutan huruf = aspek untuk opsi A, B, C, D tiap soal
+const KEY = ["GLTD", "IVCL", "SEIT", "NTVR", "VSDA", "RCPS", "EXRD", "BDCN", "CEAO", "NPZE", "XKNA", "FAPB", "PXOW", "BZGX", "KLBO", "IOZF", "ZKWT", "FGVK", "LSFW", "RWGI"];
+
+// Urutan kolom skor (sama dengan urutan radar chart)
+const SCALES = ["N", "G", "A", "L", "P", "I", "T", "V", "X", "S", "B", "O", "R", "D", "C", "Z", "E", "K", "F", "W"];
+
+/** Jalankan SEKALI dari editor untuk membuat sheet dan menerjemahkan data lama. */
+function setup() {
+  getSheet_();
+  terjemahkanSemua();
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('PAPI')
+    .addItem('Perbarui Laporan', 'terjemahkanSemua')
+    .addToUi();
+}
+
+/** Susun ulang sheet Laporan dari seluruh data di sheet Hasil. */
+function terjemahkanSemua() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const data = getSheet_().getDataRange().getValues().slice(1);
+    const rows = [headerLaporan_()].concat(data.map(barisLaporan_));
+    const sheet = getLaporan_();
+    sheet.clearContents();
+    sheet.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
+    formatLaporan_(sheet, rows.length, rows[0].length);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function headerLaporan_() {
+  return ['Waktu', 'ID', 'Nama', 'Pendidikan Terakhir', 'Jurusan', 'Jabatan Dilamar',
+    'Kekuatan Menonjol', 'Kecenderungan Rendah']
+    .concat(SCALES.map(s => ARTI[s][0] + ' (' + s + ')'));
+}
+
+// Ubah satu baris sheet Hasil menjadi kalimat
+function barisLaporan_(row) {
+  const bio = row.slice(0, 6).map((v, i) => i === 0 ? v : clean_(v));
+  const items = SCALES.map((s, i) => ({ arti: ARTI[s], skor: Number(row[6 + i]) }));
+  const menonjol = items.filter(x => x.skor >= 2)
+    .sort((a, b) => b.skor - a.skor)
+    .map(x => '• ' + x.arti[1]).join('\n');
+  const rendah = items.filter(x => x.skor === 0)
+    .map(x => '• ' + x.arti[3]).join('\n');
+  const detail = items.map(x => {
+    if (x.skor >= 2) return 'TINGGI (' + x.skor + '/4): ' + x.arti[1];
+    if (x.skor === 1) return 'SEDANG (1/4): ' + x.arti[2];
+    return 'RENDAH (0/4): ' + x.arti[3];
+  });
+  return bio.concat([menonjol || 'Tidak ada yang menonjol', rendah || 'Tidak ada'], detail);
+}
+
+function getLaporan_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheetByName(LAPORAN_NAME) || ss.insertSheet(LAPORAN_NAME);
+}
+
+function formatLaporan_(sheet, jumlahBaris, jumlahKolom) {
+  sheet.setFrozenRows(1);
+  sheet.setFrozenColumns(3);
+  sheet.getRange(1, 1, jumlahBaris, jumlahKolom).setWrap(true).setVerticalAlignment('top');
+  sheet.getRange(1, 1, 1, jumlahKolom).setFontWeight('bold').setBackground('#dbeafe');
+  sheet.setColumnWidths(7, 2, 360);
+  sheet.setColumnWidths(9, jumlahKolom - 8, 220);
+}
+
+function doGet() {
+  return json_({ ok: true, message: 'API tes kepribadian aktif' });
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  let locked = false;
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const bio = data.biodata || {};
+    const nama = clean_(bio.nama);
+    const pendidikan = clean_(bio.pendidikan);
+    const jurusan = clean_(bio.jurusan);
+    const jabatan = clean_(bio.jabatan);
+    const id = clean_(data.id);
+    const answers = data.answers;
+
+    if (!id || !nama || !pendidikan || !jurusan || !jabatan) {
+      throw new Error('Biodata belum lengkap');
+    }
+    if (!Array.isArray(answers) || answers.length !== KEY.length ||
+        !answers.every(a => Number.isInteger(a) && a >= 0 && a <= 3)) {
+      throw new Error('Jawaban belum lengkap');
+    }
+
+    // Skor dihitung di server
+    const scores = {};
+    SCALES.forEach(s => scores[s] = 0);
+    answers.forEach((a, i) => scores[KEY[i].charAt(a)]++);
+
+    lock.waitLock(20000);
+    locked = true;
+    const sheet = getSheet_();
+
+    // Cegah baris ganda jika peserta mengirim ulang
+    const last = sheet.getLastRow();
+    const exists = last > 1 && sheet.getRange(2, 2, last - 1, 1)
+      .getValues().some(r => String(r[0]) === id);
+
+    if (!exists) {
+      const row = [new Date(), id, nama, pendidikan, jurusan, jabatan]
+        .concat(SCALES.map(s => scores[s]))
+        .concat(answers.map(a => 'ABCD'.charAt(a)));
+      sheet.appendRow(row);
+      SpreadsheetApp.flush();
+      // Data utama sudah tersimpan; gagal menyusun laporan tidak menggagalkan kiriman
+      try {
+        const laporan = getLaporan_();
+        if (laporan.getLastRow() === 0) laporan.appendRow(headerLaporan_());
+        laporan.appendRow(barisLaporan_(row));
+        formatLaporan_(laporan, laporan.getLastRow(), headerLaporan_().length);
+        SpreadsheetApp.flush();
+      } catch (err) {
+        console.error('Laporan gagal: ' + err.message);
+      }
+    }
+    return json_({ ok: true, scores: scores });
+  } catch (err) {
+    return json_({ ok: false, message: err.message });
+  } finally {
+    if (locked) lock.releaseLock();
+  }
+}
+
+function getSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
+  if (sheet.getLastRow() === 0) {
+    const header = ['Waktu', 'ID', 'Nama', 'Pendidikan Terakhir', 'Jurusan', 'Jabatan Dilamar']
+      .concat(SCALES.map(s => 'Skor ' + s))
+      .concat(KEY.map((_, i) => 'Soal ' + (i + 1)));
+    sheet.appendRow(header);
+    sheet.getRange(1, 1, 1, header.length).setFontWeight('bold').setBackground('#dbeafe');
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+// Batasi panjang dan cegah teks dibaca sebagai rumus spreadsheet
+function clean_(value) {
+  const text = String(value || '').trim().slice(0, 100);
+  return /^[=+\-@]/.test(text) ? "'" + text : text;
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
